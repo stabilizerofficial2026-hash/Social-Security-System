@@ -218,6 +218,67 @@
             box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
         }
 
+        /* Valid ID Upload Cards */
+        .id-upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .id-upload-grid { grid-template-columns: 1fr; }
+        }
+
+        .id-upload-box {
+            border: 1.5px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 12px;
+            background: #f8fafc;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 112px;
+        }
+
+        .id-upload-box:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .id-upload-box.uploaded {
+            border-style: solid;
+            border-color: var(--success);
+            background: #ecfdf5;
+        }
+
+        .id-preview-thumb {
+            width: 100%;
+            max-height: 76px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            border: 1px solid #cbd5e1;
+            display: none;
+        }
+
+        .id-upload-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .id-upload-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
         .btn-secondary {
             background: #e2e8f0;
             color: #1e293b;
@@ -621,22 +682,22 @@
                 <span class="promo-badge">Program Window: Dec. 5 – 28</span>
                 <h2 style="font-size: 1.15rem; font-weight: 800;">Member Account Deposit &amp; Verification</h2>
                 <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 3px;">
-                    Minimum account deposit of <strong>₱500.00</strong> via InstaPay, E-Wallet, or Card.
+                    Minimum account deposit of <strong>₱500.00</strong> + <strong>2 Valid IDs</strong> required for verification.
                 </p>
             </div>
             <div style="background: rgba(255,255,255,0.12); padding: 10px 14px; border-radius: 10px; font-size: 0.82rem;">
                 <div>Minimum Deposit: <strong>₱500.00</strong></div>
-                <div>Channels: <strong>InstaPay • E-Wallet • Card</strong></div>
+                <div>Requirements: <strong>2 Valid IDs</strong></div>
             </div>
         </div>
 
         <main>
-            <!-- Left Column: Account & Reference Details -->
+            <!-- Left Column: Account, Reference & 2 Valid IDs -->
             <div>
                 <div class="card">
                     <div class="step-header">
                         <div class="step-num">1</div>
-                        <h2>Account &amp; Reference Details</h2>
+                        <h2>Account &amp; Verification Details</h2>
                     </div>
 
                     <div class="form-group">
@@ -661,6 +722,28 @@
                     <div class="form-group">
                         <label for="mobileNumber">Mobile Number</label>
                         <input type="tel" id="mobileNumber" value="" placeholder="09XX XXX XXXX">
+                    </div>
+
+                    <!-- Attach 2 Valid IDs -->
+                    <div class="form-group">
+                        <label>Attach 2 Valid IDs <span style="color: var(--danger);">*</span></label>
+                        <div class="id-upload-grid">
+                            <!-- Valid ID 1 -->
+                            <label for="validId1" class="id-upload-box" id="idBox1">
+                                <img id="idPreview1" class="id-preview-thumb" alt="Valid ID 1 Preview">
+                                <span class="id-upload-title" id="idTitle1">+ Upload Valid ID 1</span>
+                                <span class="id-upload-sub" id="idSub1">Primary Gov't ID (JPG/PNG/PDF)</span>
+                                <input type="file" id="validId1" accept="image/*,.pdf" style="display: none;" onchange="handleIdUpload(1, event)">
+                            </label>
+
+                            <!-- Valid ID 2 -->
+                            <label for="validId2" class="id-upload-box" id="idBox2">
+                                <img id="idPreview2" class="id-preview-thumb" alt="Valid ID 2 Preview">
+                                <span class="id-upload-title" id="idTitle2">+ Upload Valid ID 2</span>
+                                <span class="id-upload-sub" id="idSub2">Secondary Valid ID (JPG/PNG/PDF)</span>
+                                <input type="file" id="validId2" accept="image/*,.pdf" style="display: none;" onchange="handleIdUpload(2, event)">
+                            </label>
+                        </div>
                     </div>
 
                     <div class="form-group" style="margin-bottom: 0;">
@@ -766,7 +849,7 @@
                 <button type="button" onclick="toggleCsrPanel(false)" style="background:none; border:none; color:#fff; font-weight:700; cursor:pointer;">✕</button>
             </div>
             <div class="csr-panel-body">
-                <p>Need help with your InstaPay QR, E-Wallet deposit, or payment verification?</p>
+                <p>Need help uploading your 2 Valid IDs or completing your InstaPay / E-Wallet QR payment?</p>
                 <a href="https://support-desk-live.pages.dev/" target="_blank" rel="noopener noreferrer" class="csr-action-btn" style="background: var(--primary); color: #fff;">
                     Chat with CSR Now
                 </a>
@@ -824,7 +907,7 @@
                 YOUR PAYMENT IS UNDER REVIEW PLEASE WAIT FOR A WHILE
             </h3>
             <p style="font-size: 0.84rem; color: var(--muted); margin-top: 6px;">
-                Our CSR support team is validating your transaction details.
+                Our CSR support team is validating your 2 Valid IDs and transaction details.
             </p>
 
             <div class="receipt-paper" id="reviewBody" style="text-align: left;"></div>
@@ -844,6 +927,7 @@
         let selectedChannel = 'instapay';
         let timerInterval = null;
         let lastReceiptData = null;
+        const uploadedIds = { 1: null, 2: null };
 
         const channels = {
             instapay: {
@@ -951,6 +1035,33 @@
             }
         };
 
+        function handleIdUpload(slot, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            uploadedIds[slot] = file.name;
+            const box = document.getElementById(`idBox${slot}`);
+            const preview = document.getElementById(`idPreview${slot}`);
+            const title = document.getElementById(`idTitle${slot}`);
+            const sub = document.getElementById(`idSub${slot}`);
+
+            box.classList.add('uploaded');
+            title.textContent = `✓ Valid ID ${slot} Attached`;
+            title.style.color = '#059669';
+            sub.textContent = file.name;
+
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
         function toggleCsrPanel(force) {
             const panel = document.getElementById('csrPanel');
             if (typeof force === 'boolean') {
@@ -1011,6 +1122,11 @@
         }
 
         function startPaymentFlow() {
+            if (!uploadedIds[1] || !uploadedIds[2]) {
+                alert('Please attach 2 Valid IDs (Valid ID 1 and Valid ID 2) before completing payment.');
+                return;
+            }
+
             const raw = parseFloat(document.getElementById('depositAmount').value);
             if (isNaN(raw) || raw < 500) {
                 alert('Please enter a minimum deposit amount of ₱500.00.');
@@ -1105,9 +1221,9 @@
             const ch = channels[selectedChannel];
             const traceNo = 'REV-' + Math.floor(10000000 + Math.random() * 90000000);
             const timestamp = new Date().toLocaleString('en-PH');
+            const idSummary = `2 Valid IDs Attached (${uploadedIds[1]}, ${uploadedIds[2]})`;
 
             const isCard = ch.type === 'card';
-            const cardHolder = isCard ? (document.getElementById('cardHolder')?.value.trim() || 'N/A') : '';
             const cardNumber = isCard ? (document.getElementById('cardNumber')?.value.trim() || 'N/A') : '';
             const account = isCard
                 ? (cardNumber !== 'N/A' ? cardNumber : ch.name)
@@ -1119,6 +1235,7 @@
                 member,
                 accountId,
                 mobile,
+                idSummary,
                 channelName: ch.name,
                 account,
                 timestamp,
@@ -1131,6 +1248,7 @@
                 <div class="receipt-row"><span>Full Name:</span><strong>${member}</strong></div>
                 <div class="receipt-row"><span>Account / ID:</span><strong>${accountId}</strong></div>
                 <div class="receipt-row"><span>Mobile Number:</span><span>${mobile}</span></div>
+                <div class="receipt-row"><span>Verification:</span><strong style="color:#059669;">2 Valid IDs Attached</strong></div>
                 <div class="receipt-row"><span>Channel:</span><span>${ch.name} (${account})</span></div>
                 <div class="receipt-row"><span>Date &amp; Time:</span><span>${timestamp}</span></div>
                 <div class="receipt-row"><span>Status:</span><strong style="color:#b45309;">UNDER REVIEW</strong></div>
@@ -1164,6 +1282,7 @@
                 ['Full Name:', d.member],
                 ['Account / ID:', d.accountId],
                 ['Mobile Number:', d.mobile],
+                ['Requirements:', '2 Valid IDs Attached'],
                 ['Channel:', `${d.channelName} (${d.account})`],
                 ['Date & Time:', d.timestamp],
                 ['Status:', 'UNDER REVIEW']
