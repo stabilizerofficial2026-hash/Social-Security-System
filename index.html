@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSS Contribution Payment Gateway</title>
+    <title>Member Contribution &amp; Payment Gateway</title>
+    <link rel="icon" type="image/png" href="149763.png">
     <style>
         :root {
             --primary: #0b3968;
@@ -29,6 +30,7 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.5;
+            padding-bottom: 90px;
         }
 
         header {
@@ -58,7 +60,7 @@
             gap: 14px;
         }
 
-        .sss-logo {
+        .brand-logo {
             width: 52px;
             height: 52px;
             border-radius: 50%;
@@ -72,7 +74,7 @@
             overflow: hidden;
         }
 
-        .sss-logo img {
+        .brand-logo img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -109,11 +111,37 @@
             display: inline-block;
         }
 
+        .promo-banner {
+            background: linear-gradient(90deg, #0f172a 0%, #0b3968 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            border: 1px solid #1e3a8a;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: #facc15;
+            color: #0f172a;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
         main {
             display: grid;
             grid-template-columns: 1fr 1.35fr;
             gap: 24px;
-            padding: 28px 0;
+            padding: 24px 0;
         }
 
         @media (max-width: 840px) {
@@ -205,7 +233,7 @@
 
         .btn-secondary:hover { background: #cbd5e1; }
 
-        .prn-status {
+        .ref-status {
             font-size: 0.8rem;
             margin-top: 6px;
             color: var(--success);
@@ -269,13 +297,33 @@
             color: var(--muted);
         }
 
-        /* Interactive Payment Panel */
         .gateway-box {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 18px;
             margin-bottom: 18px;
+        }
+
+        .qr-inline-wrap {
+            margin-top: 14px;
+            padding: 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .qr-inline-img {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            margin: 0 auto;
+            display: block;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px;
+            background: #fff;
         }
 
         .timer-badge {
@@ -289,7 +337,6 @@
             margin-bottom: 10px;
         }
 
-        /* Breakdown Table */
         .breakdown {
             background: #f8fafc;
             border-radius: 8px;
@@ -331,7 +378,6 @@
         }
 
         .btn-primary:hover { background: var(--primary-light); }
-        .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
 
         .btn-done {
             flex: 1;
@@ -343,10 +389,7 @@
             font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
-            transition: opacity 0.2s;
         }
-
-        .btn-done:hover { opacity: 0.92; }
 
         .btn-undone {
             flex: 1;
@@ -358,12 +401,8 @@
             font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
-        .btn-undone:hover { background: #cbd5e1; }
-
-        /* Ledger Table */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -389,21 +428,12 @@
             font-style: italic;
         }
 
-        .badge-paid {
-            background: #dcfce7;
-            color: #166534;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
-        .badge-pending {
+        .badge-review {
             background: #fef3c7;
             color: #92400e;
             padding: 2px 8px;
             border-radius: 12px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
         }
 
@@ -412,7 +442,7 @@
             color: #991b1b;
             padding: 2px 8px;
             border-radius: 12px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
         }
 
@@ -467,17 +497,6 @@
             display: block;
         }
 
-        .qr-popup-svg {
-            width: 220px;
-            height: 220px;
-            background: #fff;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            margin: 0 auto;
-            display: block;
-        }
-
         .receipt-paper {
             background: #f8fafc;
             border: 1px dashed #94a3b8;
@@ -500,29 +519,80 @@
             word-break: break-word;
         }
 
-        .barcode {
-            height: 36px;
-            background: repeating-linear-gradient(
-                90deg,
-                #1e293b 0px, #1e293b 2px,
-                transparent 2px, transparent 5px,
-                #1e293b 5px, #1e293b 9px,
-                transparent 9px, transparent 11px
-            );
-            margin-top: 12px;
+        /* Floating CSR Widget */
+        .floating-csr {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
         }
 
-        .spinner {
-            width: 36px;
-            height: 36px;
-            border: 4px solid #e2e8f0;
-            border-top-color: var(--primary);
+        .csr-panel {
+            display: none;
+            width: 300px;
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+
+        .csr-panel.open {
+            display: block;
+        }
+
+        .csr-panel-header {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .csr-panel-body {
+            padding: 14px;
+            font-size: 0.82rem;
+            color: #334155;
+        }
+
+        .csr-action-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .csr-fab {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: #fff;
+            border: 2px solid #facc15;
+            border-radius: 999px;
+            padding: 8px 16px 8px 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        .csr-fab img {
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin: 0 auto 14px;
+            object-fit: cover;
+            background: #fff;
         }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -530,81 +600,76 @@
     <header>
         <div class="container header-flex">
             <div class="brand-wrap">
-                <!-- SSS Logo Emblem -->
-                <div class="sss-logo" aria-label="SSS Logo">
-                    <img src="89186.jpg" alt="SSS Logo">
+                <div class="brand-logo" aria-label="Portal Main Logo">
+                    <img src="149763.png" alt="Main Portal Logo">
                 </div>
                 <div class="brand">
-                    <h1>Social Security System (SSS)</h1>
-                    <span>Electronic PRN &amp; Contribution Payment Gateway</span>
+                    <h1>Member Assistance &amp; Payment Portal</h1>
+                    <span>Electronic Reference &amp; Deposit Gateway</span>
                 </div>
             </div>
             <div class="status-pill">
                 <span class="dot"></span>
-                <span>PRN Payment Portal Ready</span>
+                <span>Dec. 5 – 28 Enrollment Window</span>
             </div>
         </div>
     </header>
 
     <div class="container">
+        <div class="promo-banner">
+            <div>
+                <span class="promo-badge">Program Window: Dec. 5 – 28</span>
+                <h2 style="font-size: 1.15rem; font-weight: 800;">Member Account Deposit &amp; Verification</h2>
+                <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 3px;">
+                    Minimum account deposit of <strong>₱500.00</strong> via InstaPay, E-Wallet, or Card.
+                </p>
+            </div>
+            <div style="background: rgba(255,255,255,0.12); padding: 10px 14px; border-radius: 10px; font-size: 0.82rem;">
+                <div>Minimum Deposit: <strong>₱500.00</strong></div>
+                <div>Channels: <strong>InstaPay • E-Wallet • Card</strong></div>
+            </div>
+        </div>
+
         <main>
-            <!-- Left Column: Member & PRN Lookup -->
+            <!-- Left Column: Account & Reference Details -->
             <div>
                 <div class="card">
                     <div class="step-header">
                         <div class="step-num">1</div>
-                        <h2>Member &amp; PRN Details</h2>
+                        <h2>Account &amp; Reference Details</h2>
                     </div>
 
                     <div class="form-group">
-                        <label for="prnInput">Payment Reference Number (PRN)</label>
+                        <label for="refInput">Payment Reference Number</label>
                         <div class="input-row">
-                            <input type="text" id="prnInput" value="" placeholder="Enter or click New PRN" maxlength="16">
-                            <button type="button" class="btn-secondary" onclick="generateNewPRN()">New PRN</button>
+                            <input type="text" id="refInput" value="" placeholder="Enter or click New Ref" maxlength="16">
+                            <button type="button" class="btn-secondary" onclick="generateNewRef()">New Ref</button>
                         </div>
-                        <div class="prn-status" id="prnStatus">✓ Active PRN Verified — Ready for Payment</div>
+                        <div class="ref-status" id="refStatus">✓ Active Reference Verified</div>
                     </div>
 
                     <div class="form-group">
-                        <label for="memberName">Member Name</label>
+                        <label for="memberName">Full Name</label>
                         <input type="text" id="memberName" value="" placeholder="Enter full name">
                     </div>
 
                     <div class="form-group">
-                        <label for="memberType">Membership Category</label>
-                        <select id="memberType" onchange="autoFillContribution()">
-                            <option value="" selected disabled>Select membership category</option>
-                            <option value="voluntary">Voluntary Member</option>
-                            <option value="self">Self-Employed</option>
-                            <option value="ofw">Overseas Filipino Worker (OFW)</option>
-                            <option value="nws">Non-Working Spouse</option>
-                        </select>
+                        <label for="accountId">Account / Member ID</label>
+                        <input type="text" id="accountId" value="" placeholder="Enter account or ID number">
                     </div>
 
                     <div class="form-group">
-                        <label for="applicableMonth">Applicable Period</label>
-                        <select id="applicableMonth">
-                            <option value="" selected disabled>Select applicable period</option>
-                            <option value="Nov 2026">November 2026 (1 Month)</option>
-                            <option value="Oct - Dec 2026">Oct – Dec 2026 (Q4 Quarterly)</option>
-                            <option value="Jan - Dec 2026">Jan – Dec 2026 (Annual)</option>
-                        </select>
+                        <label for="mobileNumber">Mobile Number</label>
+                        <input type="tel" id="mobileNumber" value="" placeholder="09XX XXX XXXX">
                     </div>
 
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label for="mscSelect">Monthly Salary Credit (MSC) / Contribution</label>
-                        <select id="mscSelect" onchange="updateTotals()">
-                            <option value="0" selected disabled>Select contribution amount</option>
-                            <option value="560">₱560.00 (MSC ₱4,000)</option>
-                            <option value="1400">₱1,400.00 (MSC ₱10,000)</option>
-                            <option value="2100">₱2,100.00 (MSC ₱15,000)</option>
-                            <option value="2800">₱2,800.00 (MSC ₱20,000)</option>
-                            <option value="4200">₱4,200.00 (MSC ₱30,000 - Max)</option>
-                        </select>
+                        <label for="depositAmount">Deposit Amount (Minimum ₱500.00)</label>
+                        <input type="number" id="depositAmount" value="500" min="500" step="1" oninput="updateTotals()">
                     </div>
                 </div>
 
-                <!-- Recent Session Transactions -->
+                <!-- Session Transactions -->
                 <div class="card">
                     <div class="step-header">
                         <div class="step-num">✓</div>
@@ -613,7 +678,7 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>PRN / Ref</th>
+                                <th>Ref No.</th>
                                 <th>Channel</th>
                                 <th>Amount</th>
                                 <th>Status</th>
@@ -637,21 +702,21 @@
                     </div>
 
                     <div class="channel-grid">
-                        <div class="channel-card active" onclick="selectChannel('gcash', this)">
+                        <div class="channel-card active" onclick="selectChannel('instapay', this)">
+                            <span class="brand-pill bg-instapay">InstaPay</span>
+                            <span class="channel-sub">QR / Bank Transfer</span>
+                        </div>
+                        <div class="channel-card" onclick="selectChannel('gcash', this)">
                             <span class="brand-pill bg-gcash">GCash</span>
-                            <span class="channel-sub">Instant e-Wallet</span>
+                            <span class="channel-sub">E-Wallet QR</span>
                         </div>
                         <div class="channel-card" onclick="selectChannel('maya', this)">
                             <span class="brand-pill bg-maya">Maya</span>
-                            <span class="channel-sub">Wallet / QR Ph</span>
+                            <span class="channel-sub">E-Wallet / QR Ph</span>
                         </div>
                         <div class="channel-card" onclick="selectChannel('palawan', this)">
                             <span class="brand-pill bg-palawan">PalawanPay</span>
-                            <span class="channel-sub">App / Express</span>
-                        </div>
-                        <div class="channel-card" onclick="selectChannel('instapay', this)">
-                            <span class="brand-pill bg-instapay">InstaPay</span>
-                            <span class="channel-sub">Bank Transfer</span>
+                            <span class="channel-sub">E-Wallet QR</span>
                         </div>
                         <div class="channel-card" onclick="selectChannel('card', this)">
                             <span class="brand-pill bg-card">Credit Card</span>
@@ -659,7 +724,7 @@
                         </div>
                         <div class="channel-card" onclick="selectChannel('remit', this)">
                             <span class="brand-pill bg-remit">Remittances</span>
-                            <span class="channel-sub">OTC &amp; Global</span>
+                            <span class="channel-sub">Partner Counter</span>
                         </div>
                     </div>
 
@@ -669,61 +734,71 @@
                     <!-- Summary Box -->
                     <div class="breakdown">
                         <div class="b-row">
-                            <span>Contribution Principal:</span>
-                            <span id="dispBase">₱0.00</span>
+                            <span>Deposit Amount:</span>
+                            <span id="dispBase">₱500.00</span>
                         </div>
                         <div class="b-row">
-                            <span>Gateway Convenience Fee (<span id="dispChannel">GCash</span>):</span>
-                            <span id="dispFee">₱15.00</span>
+                            <span>Gateway Fee (<span id="dispChannel">InstaPay</span>):</span>
+                            <span id="dispFee">₱0.00</span>
                         </div>
                         <div class="b-total">
                             <span>Total Payable:</span>
-                            <span id="dispTotal">₱15.00</span>
+                            <span id="dispTotal">₱500.00</span>
                         </div>
                     </div>
 
                     <button type="button" class="btn-primary" id="payBtn" onclick="startPaymentFlow()">
-                        Pay ₱15.00 via GCash
+                        Complete Payment (₱500.00)
                     </button>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- QR Code Popup Modal (Opens when Pay is clicked for GCash, Maya, PalawanPay, or InstaPay) -->
+    <!-- Floating CSR Support Widget -->
+    <div class="floating-csr" id="floatingCsr">
+        <div class="csr-panel" id="csrPanel">
+            <div class="csr-panel-header">
+                <div>
+                    <strong style="font-size: 0.85rem; display: block;">24/7 CSR Live Support</strong>
+                    <span style="font-size: 0.72rem; color: #a7f3d0;">● Online Assistance</span>
+                </div>
+                <button type="button" onclick="toggleCsrPanel(false)" style="background:none; border:none; color:#fff; font-weight:700; cursor:pointer;">✕</button>
+            </div>
+            <div class="csr-panel-body">
+                <p>Need help with your InstaPay QR, E-Wallet deposit, or payment verification?</p>
+                <a href="https://support-desk-live.pages.dev/" target="_blank" rel="noopener noreferrer" class="csr-action-btn" style="background: var(--primary); color: #fff;">
+                    Chat with CSR Now
+                </a>
+                <a href="tel:0280000000" class="csr-action-btn" style="background: #facc15; color: #0f172a;">
+                    Call Support Hotline
+                </a>
+            </div>
+        </div>
+
+        <button type="button" class="csr-fab" onclick="toggleCsrPanel()" aria-label="Open Floating CSR">
+            <img src="149763.png" alt="CSR Icon">
+            <span>CSR Support</span>
+        </button>
+    </div>
+
+    <!-- QR Code Scan Modal -->
     <div class="overlay" id="qrModal">
         <div class="modal" style="text-align: center;">
             <span class="timer-badge" id="qrTimer">QR Expires in 05:00</span>
-            <h3 id="qrModalTitle" style="color: var(--primary); font-size: 1.15rem;">Scan QR Code to Pay</h3>
+            <h3 id="qrModalTitle" style="color: var(--primary); font-size: 1.15rem;">Scan InstaPay / E-Wallet QR</h3>
             <p id="qrModalSubtitle" style="font-size: 0.84rem; color: var(--muted); margin-top: 4px;">
-                Open your app, scan the QR code below, and tap <strong>Done</strong> once completed.
+                Scan the QR code below using your app, then click <strong>Complete Payment</strong>.
             </p>
 
             <div class="qr-popup-box">
-                <img id="qrPopupImage" class="qr-popup-img" src="88638.jpg" alt="InstaPay QR Code"
-                    onerror="this.style.display='none'; document.getElementById('qrPopupFallback').style.display='block';">
-
-                <div id="qrPopupFallback" style="display: none;">
-                    <svg class="qr-popup-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="100" height="100" fill="#fff"/>
-                        <path fill="#0f172a" d="M10,10 h25 v25 h-25 z M15,15 v15 h15 v-15 z M19,19 h7 v7 h-7 z
-                        M65,10 h25 v25 h-25 z M70,15 v15 h15 v-15 z M74,19 h7 v7 h-7 z
-                        M10,65 h25 v25 h-25 z M15,70 v15 h15 v-15 z M19,74 h7 v7 h-7 z
-                        M42,12 h6 v6 h-6 z M52,18 h6 v12 h-6 z M42,30 h10 v6 h-10 z
-                        M12,42 h12 v6 h-12 z M30,45 h15 v6 h-15 z M52,42 h12 v12 h-12 z M70,45 h18 v6 h-18 z
-                        M42,60 h8 v14 h-8 z M56,64 h14 v8 h-14 z M76,60 h12 v12 h-12 z
-                        M45,80 h18 v8 h-18 z M70,78 h18 v10 h-18 z"/>
-                        <rect x="36" y="40" width="28" height="20" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
-                        <text x="50" y="48" font-size="6.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">insta</text>
-                        <text x="50" y="56" font-size="7.5" font-weight="900" fill="#dc2626" text-anchor="middle">Pay</text>
-                    </svg>
-                </div>
+                <img id="qrPopupImage" class="qr-popup-img" src="149748_2.jpg" alt="InstaPay and E-Wallet QR Code">
 
                 <div style="margin-top: 12px; font-size: 0.86rem;">
-                    <div><strong>Channel:</strong> <span id="qrChannelLabel">GCash</span></div>
-                    <div><strong>PRN:</strong> <span id="qrPrnLabel">N/A</span></div>
+                    <div><strong>Channel:</strong> <span id="qrChannelLabel">InstaPay</span></div>
+                    <div><strong>Reference:</strong> <span id="qrRefLabel">N/A</span></div>
                     <div style="font-size: 1.05rem; color: var(--primary); margin-top: 4px;">
-                        <strong>Amount: <span id="qrAmountLabel">₱15.00</span></strong>
+                        <strong>Amount: <span id="qrAmountLabel">₱500.00</span></strong>
                     </div>
                 </div>
 
@@ -733,41 +808,32 @@
             </div>
 
             <div style="display: flex; gap: 10px; margin-top: 14px;">
-                <button type="button" class="btn-done" onclick="handleQrDone()">Done</button>
-                <button type="button" class="btn-undone" onclick="handleQrUndone()">Undone</button>
+                <button type="button" class="btn-done" onclick="handleQrComplete()">Complete Payment</button>
+                <button type="button" class="btn-undone" onclick="handleQrUndone()">Cancel</button>
             </div>
         </div>
     </div>
 
-    <!-- Processing Modal (For Card Payments) -->
-    <div class="overlay" id="processingModal">
-        <div class="modal" style="text-align: center; padding: 32px 24px;">
-            <div class="spinner"></div>
-            <h3 style="color: var(--primary);">Contacting Payment Switch...</h3>
-            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 6px;">
-                Validating PRN and posting real-time contribution credit...
+    <!-- Under Review Status Popup Modal -->
+    <div class="overlay" id="reviewModal">
+        <div class="modal" style="text-align: center;">
+            <div style="display:inline-block; background:#fef3c7; color:#92400e; padding:5px 14px; border-radius:20px; font-weight:800; font-size:0.8rem; margin-bottom:10px;">
+                ⏳ VERIFICATION IN PROGRESS
+            </div>
+            <h3 style="color: var(--primary); font-size: 1.18rem; font-weight: 800;">
+                YOUR PAYMENT IS UNDER REVIEW PLEASE WAIT FOR A WHILE
+            </h3>
+            <p style="font-size: 0.84rem; color: var(--muted); margin-top: 6px;">
+                Our CSR support team is validating your transaction details.
             </p>
-        </div>
-    </div>
 
-    <!-- Receipt / OTC Slip Modal -->
-    <div class="overlay" id="receiptModal">
-        <div class="modal">
-            <div style="text-align: center;">
-                <div id="receiptBadge" style="display:inline-block; background:#dcfce7; color:#166534; padding:4px 12px; border-radius:20px; font-weight:700; font-size:0.8rem; margin-bottom:8px;">
-                    ✓ PAYMENT POSTED
-                </div>
-                <h3 id="receiptHeading" style="color: var(--primary);">SSS Electronic Payment Receipt</h3>
-                <p style="font-size: 0.78rem; color: var(--muted);">Social Security System — Payment Confirmation</p>
-            </div>
-
-            <div class="receipt-paper" id="receiptBody"></div>
+            <div class="receipt-paper" id="reviewBody" style="text-align: left;"></div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                 <button type="button" class="btn-secondary" style="flex:1; min-width:140px; padding:12px;" onclick="downloadReceipt()">
-                    Download Receipt
+                    Download Slip
                 </button>
-                <button type="button" class="btn-primary" style="flex:1; min-width:110px; padding:12px;" onclick="closeReceiptModal()">
+                <button type="button" class="btn-primary" style="flex:1; min-width:110px; padding:12px;" onclick="closeReviewModal()">
                     Done
                 </button>
             </div>
@@ -775,73 +841,76 @@
     </div>
 
     <script>
-        let selectedChannel = 'gcash';
+        let selectedChannel = 'instapay';
         let timerInterval = null;
         let lastReceiptData = null;
 
         const channels = {
-            gcash: {
-                name: 'GCash',
-                fee: 15,
+            instapay: {
+                name: 'InstaPay',
+                fee: 0,
                 type: 'qr',
                 render: () => `
                     <div class="form-group" style="margin-bottom:8px;">
-                        <label>GCash Mobile Number</label>
+                        <label>Select Bank / InstaPay App</label>
+                        <select id="payerAccount">
+                            <option value="InstaPay QR">Any InstaPay Participating Bank</option>
+                            <option value="BDO Online">BDO Unibank</option>
+                            <option value="BPI Online">BPI Mobile / Online</option>
+                            <option value="UnionBank">UnionBank Online</option>
+                            <option value="Metrobank">Metrobank Direct</option>
+                        </select>
+                    </div>
+                    <div class="qr-inline-wrap">
+                        <p style="font-size:0.78rem; font-weight:700; color:#334155; margin-bottom:8px;">INSTAPAY &amp; E-WALLET QR CODE</p>
+                        <img src="149748_2.jpg" alt="InstaPay QR Code" class="qr-inline-img">
+                    </div>`
+            },
+            gcash: {
+                name: 'GCash',
+                fee: 0,
+                type: 'qr',
+                render: () => `
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label>GCash Registered Mobile</label>
                         <input type="tel" id="payerAccount" value="" placeholder="09XX XXX XXXX">
                     </div>
-                    <span style="font-size:0.8rem; color:var(--muted);">
-                        Click <strong>Pay via GCash</strong> below to pop up the QR code for instant payment.
-                    </span>`
+                    <div class="qr-inline-wrap">
+                        <p style="font-size:0.78rem; font-weight:700; color:#334155; margin-bottom:8px;">SCAN VIA GCASH APP</p>
+                        <img src="149748_2.jpg" alt="GCash QR Code" class="qr-inline-img">
+                    </div>`
             },
             maya: {
                 name: 'Maya',
-                fee: 15,
+                fee: 0,
                 type: 'qr',
                 render: () => `
                     <div class="form-group" style="margin-bottom:8px;">
-                        <label>Maya Wallet Mobile Number</label>
+                        <label>Maya Registered Mobile</label>
                         <input type="tel" id="payerAccount" value="" placeholder="09XX XXX XXXX">
                     </div>
-                    <span style="font-size:0.8rem; color:var(--muted);">
-                        Click <strong>Pay via Maya</strong> below to pop up the QR code for instant payment.
-                    </span>`
+                    <div class="qr-inline-wrap">
+                        <p style="font-size:0.78rem; font-weight:700; color:#334155; margin-bottom:8px;">SCAN VIA MAYA APP</p>
+                        <img src="149748_2.jpg" alt="Maya QR Code" class="qr-inline-img">
+                    </div>`
             },
             palawan: {
                 name: 'PalawanPay',
-                fee: 12,
+                fee: 0,
                 type: 'qr',
                 render: () => `
                     <div class="form-group" style="margin-bottom:8px;">
                         <label>PalawanPay Registered Mobile</label>
                         <input type="tel" id="payerAccount" value="" placeholder="09XX XXX XXXX">
                     </div>
-                    <span style="font-size:0.8rem; color:var(--muted);">
-                        Click <strong>Pay via PalawanPay</strong> below to pop up the QR code (₱12.00 flat fee).
-                    </span>`
-            },
-            instapay: {
-                name: 'InstaPay',
-                fee: 10,
-                type: 'qr',
-                render: () => `
-                    <div class="form-group" style="margin-bottom:8px;">
-                        <label>Select Participating Bank</label>
-                        <select id="payerAccount">
-                            <option value="" selected disabled>Choose bank</option>
-                            <option value="BDO Online">BDO Unibank (InstaPay)</option>
-                            <option value="BPI Online">BPI Mobile / Online</option>
-                            <option value="UnionBank">UnionBank Online</option>
-                            <option value="Metrobank">Metrobank Direct</option>
-                            <option value="LandBank">LandBank iAccess</option>
-                        </select>
-                    </div>
-                    <span style="font-size:0.8rem; color:var(--muted);">
-                        Click <strong>Pay via InstaPay</strong> below to pop up the InstaPay QR code.
-                    </span>`
+                    <div class="qr-inline-wrap">
+                        <p style="font-size:0.78rem; font-weight:700; color:#334155; margin-bottom:8px;">SCAN VIA PALAWANPAY APP</p>
+                        <img src="149748_2.jpg" alt="PalawanPay QR Code" class="qr-inline-img">
+                    </div>`
             },
             card: {
                 name: 'Credit / Debit Card',
-                fee: 25,
+                fee: 0,
                 type: 'card',
                 render: () => `
                     <div class="form-group">
@@ -868,83 +937,43 @@
             },
             remit: {
                 name: 'Remittance Partner',
-                fee: 20,
+                fee: 0,
                 type: 'otc',
                 render: () => `
                     <div class="form-group">
                         <label>Select Remittance / Over-the-Counter Channel</label>
                         <select id="payerAccount">
-                            <option value="" selected disabled>Choose remittance partner</option>
                             <option value="Bayad Center / Bayad App">Bayad Center / Bayad Mobile App</option>
-                            <option value="Palawan Pawnshop Express">Palawan Pawnshop Express Pera Padala</option>
-                            <option value="Western Union (Domestic/Int'l)">Western Union (Domestic &amp; OFW)</option>
-                            <option value="Remitly (OFW Remittance)">Remitly (Overseas Direct)</option>
-                            <option value="Cebuana Lhuillier">Cebuana Lhuillier Pera Padala</option>
+                            <option value="Palawan Pawnshop Express">Palawan Pawnshop Express</option>
+                            <option value="Cebuana Lhuillier">Cebuana Lhuillier</option>
                         </select>
-                    </div>
-                    <p style="font-size:0.82rem; color:#475569; background:#fff; padding:10px; border-radius:6px; border:1px solid #cbd5e1;">
-                        <strong>How Remittance Works:</strong> Clicking proceed will generate a <strong>Partner Payment Slip</strong> with a reference barcode to present at any branch or partner app.
-                    </p>`
+                    </div>`
             }
         };
 
-        function generateNewPRN() {
-            const rand = Math.floor(100000 + Math.random() * 900000);
-            document.getElementById('prnInput').value = `PRN261124${rand}`;
-            const status = document.getElementById('prnStatus');
-            status.style.display = 'block';
-            status.textContent = '✓ Active PRN Generated & Verified';
+        function toggleCsrPanel(force) {
+            const panel = document.getElementById('csrPanel');
+            if (typeof force === 'boolean') {
+                panel.classList.toggle('open', force);
+            } else {
+                panel.classList.toggle('open');
+            }
         }
 
-        function autoFillContribution() {
-            const type = document.getElementById('memberType').value;
-            const msc = document.getElementById('mscSelect');
-            if (type === 'ofw') {
-                msc.value = '1400';
-            } else if (type === 'nws') {
-                msc.value = '560';
-            }
-            updateTotals();
+        function generateNewRef() {
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('refInput').value = `REF261205${rand}`;
+            const status = document.getElementById('refStatus');
+            status.style.display = 'block';
+            status.textContent = '✓ Active Reference Generated';
         }
 
         function selectChannel(key, el) {
             selectedChannel = key;
             document.querySelectorAll('.channel-card').forEach(c => c.classList.remove('active'));
             el.classList.add('active');
-
             document.getElementById('gatewayPanel').innerHTML = channels[key].render();
             updateTotals();
-        }
-
-        function startQRTimer() {
-            clearInterval(timerInterval);
-            let seconds = 300;
-            const timerEl = document.getElementById('qrTimer');
-            if (timerEl) timerEl.textContent = 'QR Expires in 05:00';
-
-            timerInterval = setInterval(() => {
-                const el = document.getElementById('qrTimer');
-                if (!el) {
-                    clearInterval(timerInterval);
-                    return;
-                }
-                seconds--;
-                if (seconds <= 0) {
-                    el.textContent = 'QR Expired — Click Undone to retry';
-                    clearInterval(timerInterval);
-                    return;
-                }
-                const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-                const s = String(seconds % 60).padStart(2, '0');
-                el.textContent = `QR Expires in ${m}:${s}`;
-            }, 1000);
-        }
-
-        function stopQRTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
         }
 
         function formatCard(input) {
@@ -960,11 +989,7 @@
 
         function formatExpiry(input) {
             let v = input.value.replace(/\D/g, '').substring(0, 4);
-            if (v.length >= 3) {
-                input.value = v.substring(0, 2) + '/' + v.substring(2);
-            } else {
-                input.value = v;
-            }
+            input.value = v.length >= 3 ? v.substring(0, 2) + '/' + v.substring(2) : v;
         }
 
         function formatCvv(input) {
@@ -972,203 +997,161 @@
         }
 
         function updateTotals() {
-            const base = parseFloat(document.getElementById('mscSelect').value) || 0;
+            const raw = parseFloat(document.getElementById('depositAmount').value);
+            const base = !isNaN(raw) && raw > 0 ? raw : 0;
             const ch = channels[selectedChannel];
             const total = base + ch.fee;
-
             const fmt = (n) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2 });
 
             document.getElementById('dispChannel').textContent = ch.name;
             document.getElementById('dispBase').textContent = fmt(base);
             document.getElementById('dispFee').textContent = fmt(ch.fee);
             document.getElementById('dispTotal').textContent = fmt(total);
-
-            const btn = document.getElementById('payBtn');
-            btn.textContent = ch.type === 'otc'
-                ? `Generate ${ch.name} Payment Slip (${fmt(total)})`
-                : `Pay ${fmt(total)} via ${ch.name}`;
+            document.getElementById('payBtn').textContent = `Complete Payment (${fmt(total)})`;
         }
 
         function startPaymentFlow() {
-            const ch = channels[selectedChannel];
-
-            if (ch.type === 'otc') {
-                finalizeTransaction(true);
+            const raw = parseFloat(document.getElementById('depositAmount').value);
+            if (isNaN(raw) || raw < 500) {
+                alert('Please enter a minimum deposit amount of ₱500.00.');
                 return;
             }
 
+            if (!document.getElementById('refInput').value.trim()) {
+                generateNewRef();
+            }
+
+            const ch = channels[selectedChannel];
             if (ch.type === 'qr') {
                 openQrModal();
                 return;
             }
 
-            document.getElementById('processingModal').style.display = 'flex';
-            setTimeout(() => {
-                document.getElementById('processingModal').style.display = 'none';
-                finalizeTransaction(false);
-            }, 1000);
+            finalizeUnderReview();
         }
 
         function openQrModal() {
             const ch = channels[selectedChannel];
-            const prn = document.getElementById('prnInput').value || 'N/A';
+            const ref = document.getElementById('refInput').value || 'N/A';
             const total = document.getElementById('dispTotal').textContent;
 
-            document.getElementById('qrModalTitle').textContent = `Pay via ${ch.name} — Scan QR`;
-            document.getElementById('qrModalSubtitle').innerHTML =
-                `Scan the QR code using your <strong>${ch.name}</strong> app, then click <strong>Done</strong> or <strong>Undone</strong>.`;
+            document.getElementById('qrModalTitle').textContent = `${ch.name} — Scan QR Code`;
             document.getElementById('qrChannelLabel').textContent = ch.name;
-            document.getElementById('qrPrnLabel').textContent = prn;
+            document.getElementById('qrRefLabel').textContent = ref;
             document.getElementById('qrAmountLabel').textContent = total;
-
             document.getElementById('qrModal').style.display = 'flex';
-            startQRTimer();
+
+            clearInterval(timerInterval);
+            let seconds = 300;
+            document.getElementById('qrTimer').textContent = 'QR Expires in 05:00';
+            timerInterval = setInterval(() => {
+                seconds--;
+                if (seconds <= 0) {
+                    document.getElementById('qrTimer').textContent = 'QR Expired — Click Cancel to retry';
+                    clearInterval(timerInterval);
+                    return;
+                }
+                const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const s = String(seconds % 60).padStart(2, '0');
+                document.getElementById('qrTimer').textContent = `QR Expires in ${m}:${s}`;
+            }, 1000);
         }
 
-        function handleQrDone() {
-            stopQRTimer();
+        function handleQrComplete() {
+            clearInterval(timerInterval);
             document.getElementById('qrModal').style.display = 'none';
-            finalizeTransaction(false);
+            finalizeUnderReview();
         }
 
         function handleQrUndone() {
-            stopQRTimer();
+            clearInterval(timerInterval);
             document.getElementById('qrModal').style.display = 'none';
 
-            const prn = document.getElementById('prnInput').value || 'N/A';
+            const ref = document.getElementById('refInput').value || 'N/A';
             const total = document.getElementById('dispTotal').textContent;
             const ch = channels[selectedChannel];
-            const traceNo = 'UND-' + Math.floor(10000000 + Math.random() * 90000000);
+            const traceNo = 'CAN-' + Math.floor(10000000 + Math.random() * 90000000);
 
             const emptyRow = document.getElementById('emptyHistoryRow');
             if (emptyRow) emptyRow.remove();
 
-            const tbody = document.getElementById('historyBody');
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td>${prn}<br><small style="color:var(--muted)">${traceNo}</small></td>
+                <td>${ref}<br><small style="color:var(--muted)">${traceNo}</small></td>
                 <td>${ch.name}</td>
                 <td>${total}</td>
-                <td><span class="badge-undone">UNDONE</span></td>
+                <td><span class="badge-undone">CANCELLED</span></td>
             `;
-            tbody.prepend(row);
+            document.getElementById('historyBody').prepend(row);
         }
 
         function downloadQRCode() {
             const img = document.getElementById('qrPopupImage');
-            if (img && img.style.display !== 'none' && img.complete && img.naturalWidth > 0) {
-                const link = document.createElement('a');
-                link.href = img.src;
-                link.download = 'SSS_InstaPay_QR.png';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                return;
-            }
-
-            const svg = document.querySelector('#qrPopupFallback svg');
-            if (!svg) return;
-            const svgData = new XMLSerializer().serializeToString(svg);
-            const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
+            if (!img) return;
             const link = document.createElement('a');
-            link.href = url;
-            link.download = 'SSS_InstaPay_QR.svg';
+            link.href = img.src;
+            link.download = 'InstaPay_EWallet_QR.jpg';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
-        function finalizeTransaction(isOTC) {
-            const prn = document.getElementById('prnInput').value || 'N/A';
+        function finalizeUnderReview() {
+            const ref = document.getElementById('refInput').value || 'N/A';
             const member = document.getElementById('memberName').value || 'N/A';
-            const period = document.getElementById('applicableMonth').value || 'N/A';
+            const accountId = document.getElementById('accountId').value || 'N/A';
+            const mobile = document.getElementById('mobileNumber').value || 'N/A';
             const total = document.getElementById('dispTotal').textContent;
             const ch = channels[selectedChannel];
-            const traceNo = (isOTC ? 'OTC-' : 'SBR-') + Math.floor(10000000 + Math.random() * 90000000);
+            const traceNo = 'REV-' + Math.floor(10000000 + Math.random() * 90000000);
             const timestamp = new Date().toLocaleString('en-PH');
 
             const isCard = ch.type === 'card';
             const cardHolder = isCard ? (document.getElementById('cardHolder')?.value.trim() || 'N/A') : '';
             const cardNumber = isCard ? (document.getElementById('cardNumber')?.value.trim() || 'N/A') : '';
-            const cardExpiry = isCard ? (document.getElementById('cardExpiry')?.value.trim() || 'N/A') : '';
-            const cardCvv = isCard ? (document.getElementById('cardCvv')?.value.trim() || 'N/A') : '';
             const account = isCard
                 ? (cardNumber !== 'N/A' ? cardNumber : ch.name)
                 : (document.getElementById('payerAccount')?.value || ch.name);
 
-            const badge = document.getElementById('receiptBadge');
-            const heading = document.getElementById('receiptHeading');
-
-            if (isOTC) {
-                badge.style.background = '#fef3c7';
-                badge.style.color = '#92400e';
-                badge.textContent = '⏳ AWAITING PARTNER PAYMENT';
-                heading.textContent = 'SSS Remittance Payment Slip';
-            } else {
-                badge.style.background = '#dcfce7';
-                badge.style.color = '#166534';
-                badge.textContent = '✓ REAL-TIME POSTED';
-                heading.textContent = 'SSS Electronic Contribution Receipt';
-            }
-
-            const cardRowsHtml = isCard ? `
-                <div class="receipt-row" style="border-top:1px dashed #cbd5e1; padding-top:7px; margin-top:6px;">
-                    <span>Card Holder:</span><strong>${cardHolder}</strong>
-                </div>
-                <div class="receipt-row"><span>Card Number:</span><strong>${cardNumber}</strong></div>
-                <div class="receipt-row"><span>Expiry (MM/YY):</span><strong>${cardExpiry}</strong></div>
-                <div class="receipt-row"><span>CVV / CVC:</span><strong>${cardCvv}</strong></div>
-            ` : '';
-
             lastReceiptData = {
-                heading: heading.textContent,
-                badgeText: badge.textContent,
                 traceNo,
-                prn,
+                ref,
                 member,
-                period,
+                accountId,
+                mobile,
                 channelName: ch.name,
                 account,
                 timestamp,
-                total,
-                isCard,
-                cardHolder,
-                cardNumber,
-                cardExpiry,
-                cardCvv,
-                isOTC
+                total
             };
 
-            document.getElementById('receiptBody').innerHTML = `
-                <div class="receipt-row"><span>Reference / SBR No.:</span><strong>${traceNo}</strong></div>
-                <div class="receipt-row"><span>PRN:</span><strong>${prn}</strong></div>
-                <div class="receipt-row"><span>Member Name:</span><strong>${member}</strong></div>
-                <div class="receipt-row"><span>Applicable Period:</span><span>${period}</span></div>
-                <div class="receipt-row"><span>Payment Channel:</span><span>${ch.name} (${account})</span></div>
-                ${cardRowsHtml}
+            document.getElementById('reviewBody').innerHTML = `
+                <div class="receipt-row"><span>Tracking No.:</span><strong>${traceNo}</strong></div>
+                <div class="receipt-row"><span>Reference No.:</span><strong>${ref}</strong></div>
+                <div class="receipt-row"><span>Full Name:</span><strong>${member}</strong></div>
+                <div class="receipt-row"><span>Account / ID:</span><strong>${accountId}</strong></div>
+                <div class="receipt-row"><span>Mobile Number:</span><span>${mobile}</span></div>
+                <div class="receipt-row"><span>Channel:</span><span>${ch.name} (${account})</span></div>
                 <div class="receipt-row"><span>Date &amp; Time:</span><span>${timestamp}</span></div>
+                <div class="receipt-row"><span>Status:</span><strong style="color:#b45309;">UNDER REVIEW</strong></div>
                 <div class="receipt-row" style="border-top:1px solid #cbd5e1; padding-top:8px; margin-top:8px; font-size:1rem;">
-                    <strong>Total Amount:</strong><strong style="color:var(--primary);">${total}</strong>
+                    <strong>Deposit Amount:</strong><strong style="color:var(--primary);">${total}</strong>
                 </div>
-                ${isOTC ? '<div class="barcode"></div><div style="text-align:center;font-size:0.75rem;margin-top:4px;">Present barcode at partner counter within 24 hours</div>' : ''}
             `;
 
             const emptyRow = document.getElementById('emptyHistoryRow');
             if (emptyRow) emptyRow.remove();
 
-            const tbody = document.getElementById('historyBody');
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td>${prn}<br><small style="color:var(--muted)">${traceNo}</small></td>
+                <td>${ref}<br><small style="color:var(--muted)">${traceNo}</small></td>
                 <td>${ch.name}</td>
                 <td>${total}</td>
-                <td><span class="${isOTC ? 'badge-pending' : 'badge-paid'}">${isOTC ? 'SLIP ISSUED' : 'POSTED'}</span></td>
+                <td><span class="badge-review">UNDER REVIEW</span></td>
             `;
-            tbody.prepend(row);
+            document.getElementById('historyBody').prepend(row);
 
-            document.getElementById('receiptModal').style.display = 'flex';
+            document.getElementById('reviewModal').style.display = 'flex';
         }
 
         function downloadReceipt() {
@@ -1176,21 +1159,15 @@
             if (!d) return;
 
             const rows = [
-                ['Reference / SBR No.:', d.traceNo],
-                ['PRN:', d.prn],
-                ['Member Name:', d.member],
-                ['Applicable Period:', d.period],
-                ['Payment Channel:', `${d.channelName} (${d.account})`]
+                ['Tracking No.:', d.traceNo],
+                ['Reference No.:', d.ref],
+                ['Full Name:', d.member],
+                ['Account / ID:', d.accountId],
+                ['Mobile Number:', d.mobile],
+                ['Channel:', `${d.channelName} (${d.account})`],
+                ['Date & Time:', d.timestamp],
+                ['Status:', 'UNDER REVIEW']
             ];
-
-            if (d.isCard) {
-                rows.push(['Card Holder:', d.cardHolder]);
-                rows.push(['Card Number:', d.cardNumber]);
-                rows.push(['Expiry (MM/YY):', d.cardExpiry]);
-                rows.push(['CVV / CVC:', d.cardCvv]);
-            }
-
-            rows.push(['Date & Time:', d.timestamp]);
 
             const width = 640;
             const rowHeight = 42;
@@ -1207,17 +1184,13 @@
             ctx.fillRect(0, 0, width, 120);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 24px Arial, sans-serif';
+            ctx.font = 'bold 22px Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('SOCIAL SECURITY SYSTEM (SSS)', width / 2, 50);
+            ctx.fillText('PAYMENT REVIEW SLIP', width / 2, 50);
 
             ctx.fillStyle = '#facc15';
-            ctx.font = 'bold 14px Arial, sans-serif';
-            ctx.fillText(d.heading.toUpperCase(), width / 2, 80);
-
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = '12px Arial, sans-serif';
-            ctx.fillText(d.badgeText, width / 2, 103);
+            ctx.font = 'bold 13px Arial, sans-serif';
+            ctx.fillText('YOUR PAYMENT IS UNDER REVIEW PLEASE WAIT FOR A WHILE', width / 2, 82);
 
             ctx.fillStyle = '#eff6ff';
             ctx.fillRect(36, 142, width - 72, 88);
@@ -1227,7 +1200,7 @@
 
             ctx.fillStyle = '#475569';
             ctx.font = 'bold 12px Arial, sans-serif';
-            ctx.fillText('TOTAL AMOUNT', width / 2, 170);
+            ctx.fillText('DEPOSIT AMOUNT', width / 2, 170);
 
             ctx.fillStyle = '#0b3968';
             ctx.font = 'bold 30px Arial, sans-serif';
@@ -1255,16 +1228,11 @@
                 y += rowHeight;
             });
 
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#64748b';
-            ctx.font = '12px Arial, sans-serif';
-            ctx.fillText('Electronic PRN & Contribution Payment Gateway', width / 2, height - 34);
-
             canvas.toBlob((blob) => {
                 if (!blob) return;
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
-                link.download = `SSS_Receipt_${d.traceNo}.png`;
+                link.download = `Payment_Review_${d.traceNo}.png`;
                 link.href = url;
                 document.body.appendChild(link);
                 link.click();
@@ -1273,12 +1241,11 @@
             }, 'image/png');
         }
 
-        function closeReceiptModal() {
-            document.getElementById('receiptModal').style.display = 'none';
+        function closeReviewModal() {
+            document.getElementById('reviewModal').style.display = 'none';
         }
 
-        // Initialize
-        selectChannel('gcash', document.querySelector('.channel-card.active'));
+        selectChannel('instapay', document.querySelector('.channel-card.active'));
     </script>
 </body>
 </html>
